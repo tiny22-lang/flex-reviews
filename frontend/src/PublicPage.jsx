@@ -1,6 +1,8 @@
 // src/PublicPage.jsx
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+const API = import.meta.env.VITE_API_URL || 'http://localhost:4000';
+
 
 function useQuery() {
   return new URLSearchParams(useLocation().search);
@@ -16,7 +18,7 @@ export default function PublicPage() {
     async function fetchData() {
       setLoading(true);
       try {
-        const res = await fetch('http://localhost:4000/api/reviews/hostaway');
+        const res = await fetch(`${API}/api/reviews/hostaway`);
         const data = await res.json();
         setListings(data.listings || []);
       } catch (err) {

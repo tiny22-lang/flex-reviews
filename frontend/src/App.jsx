@@ -1,6 +1,8 @@
 // src/App.jsx
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+const API = import.meta.env.VITE_API_URL || 'http://localhost:4000';
+
 
 export default function App() {
   const [listings, setListings] = useState([]);
@@ -9,7 +11,7 @@ export default function App() {
   async function fetchReviews() {
     setLoading(true);
     try {
-      const res = await fetch('http://localhost:4000/api/reviews/hostaway');
+      const res = await fetch(`${API}/api/reviews/hostaway`);
       const data = await res.json();
       setListings(data.listings || []);
     } catch (err) {
@@ -25,7 +27,7 @@ export default function App() {
 
   async function toggleApprove(id, current) {
     try {
-      await fetch('http://localhost:4000/api/reviews/approve', {
+      await fetch(`${API}/api/reviews/approve`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id, approve: !current })
